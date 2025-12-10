@@ -1,0 +1,26 @@
+def generate_github_actions() -> str:
+    return '''
+    name: CI
+
+    on:
+      push:
+        branches: [ main ]
+      pull_request:
+        branches: [ main ]
+
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-python@v5
+            with:
+              python-version: "3.11"
+          - name: Install dependencies
+            run: |
+              python -m pip install --upgrade pip
+              if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          - name: Run tests
+            run: |
+              if [ -f pytest.ini ] || [ -d tests ]; then pytest; fi
+    '''
